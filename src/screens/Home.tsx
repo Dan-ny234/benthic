@@ -198,6 +198,14 @@ export function Home({ saved, onStart }: HomeProps) {
           An independent STEM quiz inspired by open-answer rarity games. Not affiliated with
           Krillion. Answer tiers are editorial, not crowd-sampled.
         </p>
+        <div className="footer-links">
+          <a href="https://github.com/Dan-ny234" target="_blank" rel="noreferrer">
+            Daniel on GitHub
+          </a>
+          <a href="https://github.com/Dan-ny234/benthic" target="_blank" rel="noreferrer">
+            Source
+          </a>
+        </div>
       </footer>
     </div>
   )

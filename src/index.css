@@ -937,6 +937,28 @@ svg {
   max-width: 68ch;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(126, 240, 208, 0.25);
+  padding-bottom: 2px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.footer-links a:hover {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+
 /* ------------------------------------------------------------------- dive */
 
 .dive {
@@ -1898,6 +1920,16 @@ svg {
 
   .result-stats {
     gap: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topnav .nav-link {
+    display: none;
+  }
+
+  .install-btn {
+    margin-left: 0;
   }
 }
 
