@@ -1,14 +1,14 @@
 {
-  "name": "Benthic — a STEM knowledge dive",
+  "name": "BENTHIC — the engineering dive",
   "short_name": "Benthic",
-  "description": "Seven prompts, one deep answer. A daily science and engineering quiz where rarer answers dive deeper.",
+  "description": "Seven prompts, one deep answer. A daily engineering quiz where rarer answers sink the bathysphere deeper.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#03101b",
-  "theme_color": "#03101b",
+  "background_color": "#050a14",
+  "theme_color": "#050a14",
   "orientation": "portrait-primary",
-  "categories": ["education", "games", "science"],
+  "categories": ["education", "games", "engineering"],
   "icons": [
     {
       "src": "/icons/icon-192.png",

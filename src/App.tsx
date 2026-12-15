@@ -47,8 +47,9 @@ export default function App() {
   function finish(entries: RoundEntry[]) {
     if (view.name !== 'dive') return
     const score = entries.reduce((total, entry) => total + entry.points, 0)
+    const bestTier = entries.reduce((best, entry) => Math.max(best, entry.answer?.tier ?? 0), 0)
     const dailyKey = view.mode === 'daily' ? localDateKey() : undefined
-    setSaved(recordRound(saved, score, dailyKey))
+    setSaved(recordRound(saved, score, bestTier, dailyKey))
     setView({ name: 'result', category: view.category, mode: view.mode, entries })
   }
 
@@ -64,6 +65,13 @@ export default function App() {
     })
   }
 
+  function goBranches() {
+    setView({ name: 'home' })
+    requestAnimationFrame(() => {
+      document.getElementById('branches')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+
   async function install() {
     if (!installEvent) return
     await installEvent.prompt()
@@ -71,42 +79,34 @@ export default function App() {
     setInstallEvent(null)
   }
 
+  const inDive = view.name === 'dive'
+
   return (
-    <div className="app">
-      <div className="ocean-bg" aria-hidden="true">
-        <span className="glow glow-1" />
-        <span className="glow glow-2" />
-        <span className="snow snow-1" />
-        <span className="snow snow-2" />
-        <span className="snow snow-3" />
-      </div>
-
-      <header className="topbar">
-        <div className="topbar-inner">
-          <button className="brand" onClick={() => setView({ name: 'home' })} aria-label="Benthic home">
-            <Logo size={38} />
-            <Wordmark />
-          </button>
-          <nav className="topnav" aria-label="Primary">
-            <button className="nav-link" onClick={() => setView({ name: 'home' })}>
-              Home
+    <div className={`app ${inDive ? 'app--dive' : ''}`}>
+      {!inDive ? (
+        <header className="topbar">
+          <div className="topbar-inner">
+            <button className="brand" onClick={() => setView({ name: 'home' })} aria-label="Benthic home">
+              <Logo size={36} />
+              <Wordmark />
             </button>
-            <button className="nav-link" onClick={goHow}>
-              How to play
-            </button>
-            {installEvent ? (
-              <button className="btn btn-ghost btn-small install-btn" onClick={install}>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M8 2v8m-3-3 3 3 3-3M3 13h10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Install
-              </button>
-            ) : null}
-          </nav>
-        </div>
-      </header>
+            <nav className="topnav" aria-label="Primary">
+              <button className="nav-link" onClick={goBranches}>Branches</button>
+              <button className="nav-link" onClick={goHow}>How to play</button>
+              <a className="nav-link nav-link--ext" href="https://github.com/Dan-ny234" target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              {installEvent ? (
+                <button className="px-btn px-btn--small install-btn" onClick={install}>
+                  Install
+                </button>
+              ) : null}
+            </nav>
+          </div>
+        </header>
+      ) : null}
 
-      <main className="page">
+      <main className={inDive ? 'page page--dive' : 'page'}>
         {view.name === 'home' ? <Home saved={saved} onStart={start} /> : null}
         {view.name === 'dive' ? (
           <Dive

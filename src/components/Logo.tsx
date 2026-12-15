@@ -10,38 +10,23 @@ export function Logo({ size = 40 }: { size?: number }) {
       role="img"
       aria-label="Benthic logo"
     >
-      <rect x="1.5" y="1.5" width="61" height="61" rx="18" fill="#071b2c" stroke="#2b5470" strokeWidth="2" />
-      <circle cx="32" cy="29" r="11.5" fill="none" stroke="#7ef0d0" strokeWidth="2.4" />
-      <ellipse
-        cx="32"
-        cy="29"
-        rx="20"
-        ry="6.4"
-        fill="none"
-        stroke="#ffd166"
-        strokeWidth="2"
-        opacity="0.9"
-        transform="rotate(-28 32 29)"
-      />
-      <ellipse
-        cx="32"
-        cy="29"
-        rx="20"
-        ry="6.4"
-        fill="none"
-        stroke="#ff9b7a"
-        strokeWidth="2"
-        opacity="0.7"
-        transform="rotate(34 32 29)"
-      />
-      <circle cx="32" cy="29" r="2.6" fill="#7ef0d0" />
+      <rect x="1" y="1" width="62" height="62" rx="8" fill="#071220" stroke="#4de3ff" strokeWidth="2" />
+      <path d="M8 8h6v6H8zM50 8h6v6h-6zM8 50h6v6H8zM50 50h6v6h-6z" fill="#4de3ff" opacity="0.45" />
+      <circle cx="32" cy="27" r="11" fill="none" stroke="#4de3ff" strokeWidth="2" />
+      <circle cx="32" cy="27" r="3.4" fill="#ff5d8f" />
       <path
-        d="M32 45v7m-5-5.5 5 6 5-6"
+        d="M32 14v4M32 36v4M19 27h4M41 27h4M22.8 17.8l2.8 2.8M38.4 33.4l2.8 2.8M41.2 17.8l-2.8 2.8M25.6 33.4l-2.8 2.8"
+        stroke="#4de3ff"
+        strokeWidth="2"
+        strokeLinecap="square"
+      />
+      <path
+        d="M20 45h24M26 45v5l6 5 6-5v-5"
         fill="none"
-        stroke="#7ef0d0"
+        stroke="#ff5d8f"
         strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
       />
     </svg>
   )
@@ -51,7 +36,7 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
   return (
     <span className="wordmark">
       <strong>BENTHIC</strong>
-      {compact ? null : <span>a STEM knowledge dive</span>}
+      {compact ? null : <span>the engineering dive</span>}
     </span>
   )
 }
@@ -63,56 +48,52 @@ export function CategoryGlyph({ category, size = 22 }: { category: Category; siz
     viewBox: '0 0 24 24',
     fill: 'none',
     stroke: 'currentColor',
-    strokeWidth: 1.6,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
+    strokeWidth: 1.7,
+    strokeLinecap: 'square' as const,
+    strokeLinejoin: 'miter' as const,
     'aria-hidden': true,
   }
 
   switch (category) {
-    case 'Physics':
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="2.2" />
-          <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-28 12 12)" />
-          <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(32 12 12)" />
-        </svg>
-      )
-    case 'Chemistry':
-      return (
-        <svg {...common}>
-          <path d="M9 3h6M10 3v6L5.2 18a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 9V3" />
-          <path d="M7.5 15h9" />
-          <circle cx="10" cy="17.5" r="1" />
-          <circle cx="14" cy="19" r="0.9" />
-        </svg>
-      )
-    case 'Biology':
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="8.5" />
-          <circle cx="12" cy="12" r="3.2" />
-          <path d="M12 3.5c2.8 3 2.8 5.2 0 8.5M20.5 12c-3 2.6-5.4 2.6-8.5 0M12 20.5c-2.8-3-2.8-5.2 0-8.5M3.5 12c3-2.6 5.4-2.6 8.5 0" />
-        </svg>
-      )
-    case 'Mathematics':
-      return (
-        <svg {...common}>
-          <path d="M5 5h14M5 19h14M9 9.5 15 19M15 9.5 9 19" />
-        </svg>
-      )
-    case 'Engineering':
+    case 'Mechanical':
       return (
         <svg {...common}>
           <circle cx="12" cy="12" r="3" />
-          <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" />
         </svg>
       )
-    case 'Science':
+    case 'Electrical':
       return (
         <svg {...common}>
-          <path d="M9 3h6M10 3v5.5L5.6 18a1.8 1.8 0 0 0 1.6 2.6h9.6a1.8 1.8 0 0 0 1.6-2.6L14 8.5V3" />
-          <path d="M8.2 15.5h7.6M10 18.5h.01M13.4 17.6h.01" />
+          <path d="M13 2 5 13h6l-1 9 8-12h-6l1-8Z" />
+        </svg>
+      )
+    case 'Civil':
+      return (
+        <svg {...common}>
+          <path d="M2 18h20M4 18V9M20 18V9M2 9h20M7 9v9M12 9v9M17 9v9M7 9l5-5 5 5" />
+        </svg>
+      )
+    case 'Materials':
+      return (
+        <svg {...common}>
+          <path d="m12 2 8.5 5v10L12 22l-8.5-5V7L12 2Z" />
+          <path d="m3.5 7 8.5 5 8.5-5M12 12v10" />
+        </svg>
+      )
+    case 'Chemical':
+      return (
+        <svg {...common}>
+          <path d="M9 2h6M10 2v6L5.2 19a1.8 1.8 0 0 0 1.6 2.5h10.4a1.8 1.8 0 0 0 1.6-2.5L14 8V2" />
+          <path d="M7.4 15h9.2M10 18h.01M13.5 19h.01" />
+        </svg>
+      )
+    case 'Systems':
+      return (
+        <svg {...common}>
+          <rect x="6" y="6" width="12" height="12" />
+          <path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3" />
+          <rect x="10" y="10" width="4" height="4" />
         </svg>
       )
   }

@@ -1,5 +1,5 @@
 /* Benthic service worker: precache the shell, then stay out of the way. */
-const CACHE = 'benthic-v1'
+const CACHE = 'benthic-v2-engineering'
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg']
 
 self.addEventListener('install', (event) => {

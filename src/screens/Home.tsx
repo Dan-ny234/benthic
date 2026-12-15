@@ -1,7 +1,16 @@
 import type { CSSProperties } from 'react'
 import { CATEGORIES, PROMPTS, type Category } from '../data/questions'
-import { TIERS, dailyStreak, localDateKey, type SavedState } from '../lib/game'
+import {
+  MAX_DEPTH,
+  MAX_SCORE,
+  STRATA,
+  TIERS,
+  dailyStreak,
+  localDateKey,
+  type SavedState,
+} from '../lib/game'
 import { CategoryGlyph, Logo } from '../components/Logo'
+import { PixelSub } from '../components/PixelSub'
 
 interface HomeProps {
   saved: SavedState
@@ -12,111 +21,136 @@ export function Home({ saved, onStart }: HomeProps) {
   const today = localDateKey()
   const todayScore = saved.daily[today]
   const streak = dailyStreak(saved.daily)
-  const mixedCount = PROMPTS.length
+  const totalAnswers = PROMPTS.reduce((total, prompt) => total + prompt.answers.length, 0)
 
   return (
-    <div className="home">
+    <div className="landing">
       <section className="hero">
         <div className="hero-copy">
-          <p className="kicker">
-            <span className="kicker-dot" />
-            Seven questions · one deep answer
+          <p className="eyebrow">
+            <span className="eyebrow-mark">◆</span>
+            A daily engineering dive
           </p>
-          <h1>
-            Go deeper than
-            <br />
-            the <em>obvious answer.</em>
+          <h1 className="hero-title">
+            BENTHIC
+            <span className="hero-title-ghost" aria-hidden="true">
+              BENTHIC
+            </span>
           </h1>
+          <p className="hero-tag">THE ENGINEERING DIVE</p>
           <p className="hero-lede">
-            A daily STEM quiz about physics, chemistry, biology, maths and engineering. Name one
-            valid answer to each prompt. The rarer your answer, the deeper you dive.
+            Seven prompts. One deep answer. Name a real engineering part, method or material —
+            the rarer and more specific your answer, the further the bathysphere sinks.
           </p>
           <div className="hero-actions">
-            <button className="btn btn-primary" onClick={() => onStart('Mixed', 'daily')}>
-              <span>{todayScore === undefined ? 'Start the daily dive' : "Replay today's dive"}</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M8 2v12m-5-5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <button className="px-btn px-btn--hot" onClick={() => onStart('Mixed', 'daily')}>
+              {todayScore === undefined ? 'Begin descent' : 'Replay today'}
+              <span aria-hidden="true">▼</span>
             </button>
-            <button className="btn btn-ghost" onClick={() => onStart('Mixed', 'practice')}>
-              Practice mixed
+            <button className="px-btn" onClick={() => onStart('Mixed', 'practice')}>
+              Unlimited dive
             </button>
           </div>
           <div className="hero-meta">
-            <span>25 seconds per prompt</span>
-            <span>No account</span>
-            <span>Works offline</span>
+            <span>7 prompts</span>
+            <span>25 seconds each</span>
+            <span>7,000 m floor</span>
+            <span>works offline</span>
           </div>
-          {streak > 0 || todayScore !== undefined ? (
-            <div className="streak-badge">
-              <span className="streak-flame" aria-hidden="true">≈</span>
-              <span>
-                {streak > 1 ? `${streak}-day streak` : 'Dive logged'}
-                {todayScore !== undefined ? ` · today ${todayScore}/700` : ''}
-              </span>
+
+          <div className="hero-stats" aria-label="Your dive record">
+            <div className="stat">
+              <span>Best depth</span>
+              <strong>{saved.bestDepth.toLocaleString('en-GB')} m</strong>
             </div>
-          ) : null}
+            <div className="stat">
+              <span>Best score</span>
+              <strong>{saved.bestScore}/{MAX_SCORE}</strong>
+            </div>
+            <div className="stat">
+              <span>Dives logged</span>
+              <strong>{saved.rounds}</strong>
+            </div>
+            <div className="stat">
+              <span>{streak > 1 ? `${streak}-day streak` : 'Today'}</span>
+              <strong>{todayScore !== undefined ? `${todayScore} pts` : '—'}</strong>
+            </div>
+          </div>
         </div>
 
         <div className="hero-art" aria-hidden="true">
-          <div className="sonar">
-            <span className="sonar-ring ring-1" />
-            <span className="sonar-ring ring-2" />
-            <span className="sonar-ring ring-3" />
-            <span className="sonar-sweep" />
-            <div className="sonar-core">
-              <Logo size={108} />
+          <div className="depth-column">
+            <div className="depth-column-head">
+              <span>DESCENT PROFILE</span>
+              <span>0—{MAX_DEPTH.toLocaleString('en-GB')} m</span>
             </div>
-            <span className="sonar-label label-1">0 m · surface</span>
-            <span className="sonar-label label-2">2,400 m</span>
-            <span className="sonar-label label-3">7,000 m · trench</span>
-            <span className="sonar-dot dot-1" />
-            <span className="sonar-dot dot-2" />
-            <span className="sonar-dot dot-3" />
-          </div>
-          <div className="hero-readout">
-            <div>
-              <span className="readout-label">Objective</span>
-              <strong>Find the rare answer</strong>
+            <div className="depth-line">
+              <span className="depth-sonar" />
+              {STRATA.map((stratum) => (
+                <div
+                  className={`depth-label depth-label--${stratum.side}`}
+                  key={stratum.name}
+                  style={{ top: `${(stratum.at / MAX_DEPTH) * 100}%` }}
+                >
+                  <span className="depth-label-dash" />
+                  <span>
+                    <strong>{stratum.name}</strong>
+                    <em>{stratum.at.toLocaleString('en-GB')} m</em>
+                  </span>
+                </div>
+              ))}
+              <div className="depth-sub" style={{ top: '38%' }}>
+                <PixelSub size={76} />
+                <span className="depth-ping">PING</span>
+              </div>
+              <div className="depth-floor">
+                <span>TRENCH FLOOR</span>
+                <span>ONE IN A KRILLION</span>
+              </div>
             </div>
-            <div className="readout-depth">
-              <span>Max depth</span>
-              <strong>7,000 m</strong>
+            <div className="depth-column-foot">
+              <span>Current zone</span>
+              <strong>{saved.bestDepth > 0 ? `${saved.bestDepth.toLocaleString('en-GB')} m` : 'SURFACE'}</strong>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="currents" aria-labelledby="currents-title">
+      <section className="branches" id="branches" aria-labelledby="branches-title">
         <div className="section-head">
           <div>
-            <p className="kicker">Choose a current</p>
-            <h2 id="currents-title">Pick your subject</h2>
+            <p className="eyebrow">Choose a current</p>
+            <h2 id="branches-title">Pick your branch</h2>
           </div>
           <p className="section-note">
-            {mixedCount} curated prompts. Every round pulls seven without repeats.
+            {PROMPTS.length} prompts · {totalAnswers} accepted answers · seven prompts per dive.
           </p>
         </div>
 
-        <div className="category-grid">
+        <div className="branch-grid">
           {CATEGORIES.map((category) => {
             const count = PROMPTS.filter((prompt) => prompt.category === category.id).length
             return (
-              <article className="category-card" key={category.id} style={{ '--accent': category.accent } as CSSProperties}>
-                <div className="category-head">
-                  <span className="category-icon">
-                    <CategoryGlyph category={category.id} size={20} />
+              <article
+                className="branch-card"
+                key={category.id}
+                style={{ '--accent': category.accent } as CSSProperties}
+              >
+                <div className="branch-top">
+                  <span className="branch-icon">
+                    <CategoryGlyph category={category.id} size={24} />
                   </span>
-                  <span className="category-count">{count} prompts</span>
+                  <span className="branch-code">{category.code}</span>
                 </div>
                 <h3>{category.id}</h3>
                 <p>{category.blurb}</p>
-                <button className="card-start" onClick={() => onStart(category.id, 'practice')}>
-                  Dive this current
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
+                <div className="branch-foot">
+                  <span>{count} prompts</span>
+                  <button className="branch-start" onClick={() => onStart(category.id, 'practice')}>
+                    Dive
+                    <span aria-hidden="true">▼</span>
+                  </button>
+                </div>
               </article>
             )
           })}
@@ -126,52 +160,46 @@ export function Home({ saved, onStart }: HomeProps) {
       <section className="how" id="how" aria-labelledby="how-title">
         <div className="section-head">
           <div>
-            <p className="kicker">How a dive works</p>
-            <h2 id="how-title">Familiar answers float. Specific ones sink.</h2>
+            <p className="eyebrow">How to play</p>
+            <h2 id="how-title">Common answers float. Rare ones sink.</h2>
           </div>
+          <p className="section-note">
+            No multiple choice. Type one valid answer and let the tier decide how deep you land.
+          </p>
         </div>
 
         <div className="how-grid">
           <div className="how-step">
             <span className="step-index">01</span>
             <h3>Read the prompt</h3>
-            <p>Three seconds to take in the category and its limits. The clock starts after that.</p>
+            <p>Three seconds to take in the branch and its limits. The 25-second clock starts after that.</p>
           </div>
           <div className="how-step">
             <span className="step-index">02</span>
             <h3>Name one answer</h3>
-            <p>Type a single valid member of the set. No options, no hints, twenty-five seconds.</p>
+            <p>Type a single valid member of the set. Spelling is autocorrected, and near-misses are checked carefully.</p>
           </div>
           <div className="how-step">
             <span className="step-index">03</span>
-            <h3>See how deep you went</h3>
-            <p>Each accepted answer sits in a rarity tier. Points become metres on the dive curve.</p>
+            <h3>Sink by rarity</h3>
+            <p>Every accepted answer sits in a rarity tier. The rarer it is, the deeper the bathysphere descends.</p>
           </div>
         </div>
 
-        <div className="tier-table" role="table" aria-label="Rarity tiers and points">
+        <div className="tier-table" role="table" aria-label="Rarity tiers and depth">
           <div className="tier-row tier-head" role="row">
             <span role="columnheader">Tier</span>
-            <span role="columnheader">Answer style</span>
+            <span role="columnheader">What it means</span>
             <span role="columnheader">Points</span>
             <span role="columnheader">Depth</span>
           </div>
-          {TIERS.map((tier, index) => (
+          {TIERS.map((tier) => (
             <div className="tier-row" role="row" key={tier.tier}>
-              <span role="cell" className="tier-name">
+              <span role="cell" className="tier-name" style={{ color: tier.color }}>
                 <span className="tier-dot" style={{ background: tier.color }} />
                 {tier.name}
               </span>
-              <span role="cell" className="tier-desc">
-                {[
-                  'The first answer most people reach for',
-                  'Common, but a step off the obvious',
-                  'A solid classroom answer',
-                  'Specific and less typed',
-                  'Needs real depth in the subject',
-                  'The answer that surprises the room',
-                ][index]}
-              </span>
+              <span role="cell" className="tier-desc">{tier.blurb}</span>
               <span role="cell" className="tier-points">{tier.points}</span>
               <span role="cell" className="tier-depth">{tier.points * 10} m</span>
             </div>
@@ -181,30 +209,28 @@ export function Home({ saved, onStart }: HomeProps) {
 
       <section className="closing">
         <div>
-          <p className="kicker">Ready?</p>
-          <h2>The trench is 7,000 metres down.</h2>
+          <p className="eyebrow">The water is waiting</p>
+          <h2>Seven answers between you and the foundry floor.</h2>
         </div>
-        <button className="btn btn-primary" onClick={() => onStart('Mixed', 'daily')}>
-          Start a dive
+        <button className="px-btn px-btn--hot" onClick={() => onStart('Mixed', 'daily')}>
+          Begin descent
+          <span aria-hidden="true">▼</span>
         </button>
       </section>
 
       <footer className="footer">
         <div className="footer-brand">
-          <Logo size={28} />
-          <span>Benthic · built for curious engineers</span>
+          <Logo size={30} />
+          <span>BENTHIC · BUILT FOR CURIOUS ENGINEERS</span>
         </div>
         <p>
-          An independent STEM quiz inspired by open-answer rarity games. Not affiliated with
-          Krillion. Answer tiers are editorial, not crowd-sampled.
+          An independent engineering quiz inspired by open-answer rarity games. Not affiliated with
+          Krillion. Tiers are editorial, not crowd-sampled.
         </p>
         <div className="footer-links">
-          <a href="https://github.com/Dan-ny234" target="_blank" rel="noreferrer">
-            Daniel on GitHub
-          </a>
-          <a href="https://github.com/Dan-ny234/benthic" target="_blank" rel="noreferrer">
-            Source
-          </a>
+          <a href="https://github.com/Dan-ny234" target="_blank" rel="noreferrer">Daniel on GitHub</a>
+          <a href="https://github.com/Dan-ny234/benthic" target="_blank" rel="noreferrer">Source</a>
+          <span>v2 · engineering descent</span>
         </div>
       </footer>
     </div>
